@@ -6,7 +6,7 @@ Welcome to the 42s_checkin_server wiki!
 |------------------|----------------|
 | EC2에 만드는 서버   | [링크](https://github.com/padawanR0k/42s_checkin_server/wiki/EC2%EC%97%90-%EB%A7%8C%EB%93%9C%EB%8A%94-%EC%84%9C%EB%B2%84)       |
 | 로컬에 만드는 DB    | [링크](https://github.com/padawanR0k/42s_checkin_server/wiki/DB-구성하기)        |
-| EC2에 배포하기    | []()        |
+| EC2에 배포하기    | [링크](https://github.com/padawanR0k/42s_checkin_server/wiki/EC2%EC%97%90-%EB%B0%B0%ED%8F%AC%ED%95%98%EA%B8%B0)        |
 
 ## 참고한 링크들 목록
 - [[AWS] React project(express)를 AWS EC2에서 배포하기(with. git, putty, nginx)](https://velog.io/@wooreal/AWS-React-project%EB%A5%BC-AWS-EC2%EC%97%90%EC%84%9C-%EB%B0%B0%ED%8F%AC%ED%95%98%EA%B8%B0with.-git-putty-nginx#24-%EA%B8%B0%EB%B3%B8%EC%A0%81%EC%9D%B8-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-node-nginx-%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0)
