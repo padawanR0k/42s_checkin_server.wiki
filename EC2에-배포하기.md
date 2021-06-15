@@ -1,25 +1,26 @@
 ## 클라이언트 배포
 1. git clone한 폴더로 이동
 2. yarn or npm 사용하여 의존패키지 설치
-3. `yarn or npm build —prod` 로 빌드 후 ec2에 전달한다. (scp 명령어 사용)
-4. nginx 설정파일 수정
+3. ec2상에서 빌드하거나 로컬에서 `yarn or npm build —prod` 로 빌드 후 ec2에 전달한다. (scp 명령어 사용)
+4. nginx 설치
+    - `sudo amazon-linux-extras install nginx1`
+5. nginx 설정파일 수정
     - `/etc/nginx/nginx.conf`를  수정해도 되지만, 다른 방법을 사용
 
-    1. `/etc/nginx/sites-available` , `/etc/nginx/sites-endabled` 폴더 생성
+    1. `/etc/nginx/sites-available` , `/etc/nginx/sites-enabled` 폴더 생성
     2. `/etc/nginx/sites-available`에 `42checkin.conf` 파일 생성
 
-        ```jsx
+        ```
         server {
             listen 80;
             location / {
-                root {build 디렉토리의 절대 경로.
-                	예를 들어 /home/ec2-user/프로젝트폴더명/build};
+                root {build 디렉토리의 절대 경로.         	예를 들어 /home/ec2-user/프로젝트폴더명/build};
                 index index.html index.htm;
                 try_files $uri $uri/ /index.html;
             }
         }
         ```
-	3. `/etc/nginx/sites-available`에 `42checkin.conf`생성
+	3. `/etc/nginx/sites-available`에 `42checkin.conf` 수정
 		```conf
 		server {
 			listen 80;
@@ -40,11 +41,11 @@
 		1. `server {...` 부분 주석처리
 		2. 바로 위에 `include /etc/nginx/sites-enabled/42checkin.conf;`추가
 
-5. sites-enabled에 symbolic link를 생성
+6. sites-enabled에 symbolic link를 생성
 
     `sudo ln -s /etc/nginx/sites-available/42checkin.conf /etc/nginx/sites-enabled/42checkin.conf`
 
-6. nginx 테스트
+7. nginx 테스트
 
     `sudo nginx -t`
 
@@ -55,11 +56,11 @@
     nginx: configuration file /etc/nginx/nginx.conf test is successful
     ```
 
-7. 실행
+8. 실행
 
      `sudo systemctl start nginx`
 
-8. 접속시 500 status code
+9. 접속시 500 status code
 
     `500 Internal Server Error`  발생시 권한 문제임
 
